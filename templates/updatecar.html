@@ -1,29 +1,44 @@
 {% include 'header.html' %}
-  <body>
-  <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <h1>{{appType}} | Car Project</h1>
-                <h3>Demo:
-                        <a href="{{url_for('createcar')}}">Create</a>
-                        /
-                        <a href="{{url_for('readcar')}}">Read</a>
-                        /
-                        <a href="{{url_for('updatecar')}}">Update</a>
-                        /
-                        <a href="{{url_for('deletecar')}}">Delete</a>
-                        /
-                        <a href="{{url_for('searchcar')}}">Search</a>
-                </h3> 
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <h4>Update Car Data</h4>
-                <p>Silahkan diteruskan ... </p>
-            </div>
-            
-        </div>
-  </div>
-  </body>
+<body>
+<div class="container-fluid">
+
+<h1>{{appType}} | Car Project</h1>
+
+<h4>Update Car Data</h4>
+
+<form action="{{url_for('updatecarsave')}}" method="POST">
+
+    <div class="form-group">
+        <label>Nama Mobil Lama</label>
+        <input type="text" class="form-control" name="oldName">
+    </div>
+
+    <div class="form-group">
+        <label>Nama Baru</label>
+        <input type="text" class="form-control" name="carName">
+    </div>
+
+    <div class="form-group">
+        <label>Brand Baru</label>
+        <input type="text" class="form-control" name="carBrand">
+    </div>
+
+    <div class="form-group">
+        <label>Model Baru</label>
+        <input type="text" class="form-control" name="carModel">
+    </div>
+
+    <div class="form-group">
+        <label>Harga Baru</label>
+        <input type="text" class="form-control" name="carPrice">
+    </div>
+
+    <button type="submit" class="btn btn-warning">
+        Update
+    </button>
+
+</form>
+
+</div>
+</body>
 {% include 'footer.html' %}
